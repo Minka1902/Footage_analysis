@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --text: #16181d; --muted: #5d6573; --line: #e3e6eb;
+  --accent: #d6336c; --bar: #4263eb; --ok: #2b8a3e; --warn: #e67700;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111317; --surface: #1a1d23; --text: #e8eaee; --muted: #9aa3b2; --line: #2b2f37;
+          --accent: #f06595; --bar: #748ffc; --ok: #51cf66; --warn: #ffa94d; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 32px 0 12px; }
+.sub { color: var(--muted); margin: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 20px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tile b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--muted); font-size: 13px; }
+.tile.alert b { color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; }
+.coverage { height: 10px; border-radius: 5px; background: var(--line); overflow: hidden; margin: 8px 0 4px; }
+.coverage div { height: 100%; background: var(--ok); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+tr:last-child td { border-bottom: 0; }
+td.thumb img { width: 160px; max-width: 30vw; border-radius: 6px; display: block; }
+a { color: var(--bar); }
+svg text { fill: var(--muted); font-size: 11px; }
+svg .bar { fill: var(--bar); }
+.empty { color: var(--muted); }
+.tamper { color: var(--warn); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>$title</h1>
+<p class="sub">$range</p>
+<div class="tiles">$tiles</div>
+<h2>Coverage</h2>
+<div class="card">
+<div>$coverage_text</div>
+<div class="coverage"><div style="width: $coverage_pct%"></div></div>
+$gaps
+</div>
+<h2>Breaches per hour</h2>
+<div class="card">$chart</div>
+<h2>Zone × object</h2>
+<div class="card">$matrix</div>
+<h2>Breach timeline</h2>
+<div class="card">$timeline</div>
+<h2>Camera &amp; coverage events</h2>
+<div class="card">$tamper</div>
+$highlights
+</main>
+</body>
+</html>
